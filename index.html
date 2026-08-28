@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trysius · Tarot y Numerología</title>
+<meta name="description" content="Tarot y numerología para leer tu momento con claridad. Una consulta cercana, humana y honesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0a1230;
+    --night-deep:#060b21;
+    --night-soft:#111c44;
+    --gold:#c9a24b;
+    --gold-bright:#e6c874;
+    --cyan:#3fd0ff;
+    --cyan-soft:#7fdcff;
+    --ink:#e8ebf7;
+    --muted:#9aa3c4;
+    --line:rgba(201,162,75,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--night-deep);
+    color:var(--ink);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(63,208,255,.25);color:#fff}
+
+  /* ---------- starfield ---------- */
+  .sky{position:fixed;inset:0;z-index:-2;background:
+     radial-gradient(ellipse at 50% 0%, #16224e 0%, var(--night) 38%, var(--night-deep) 100%);}
+  .stars,.stars2{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .stars{background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 60%, #cfe6ff, transparent),
+    radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 15% 65%, #bcd4ff, transparent),
+    radial-gradient(1px 1px at 55% 25%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 78%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 45%, #cfe6ff, transparent);
+    background-repeat:repeat;background-size:100% 100%;
+    animation:twinkle 6s ease-in-out infinite alternate}
+  .stars2{background-image:
+    radial-gradient(1.4px 1.4px at 60% 20%, var(--cyan-soft), transparent),
+    radial-gradient(1.2px 1.2px at 25% 50%, var(--gold-bright), transparent),
+    radial-gradient(1.2px 1.2px at 80% 70%, #fff, transparent);
+    background-repeat:repeat;background-size:100% 100%;
+    opacity:.7;animation:twinkle 5s ease-in-out infinite alternate-reverse}
+  @keyframes twinkle{from{opacity:.35}to{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.stars,.stars2{animation:none}}
+
+  /* ---------- shell ---------- */
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  section{position:relative}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 28px 48px;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.32}
+  .hero-veil{position:absolute;inset:0;z-index:1;background:
+    radial-gradient(ellipse at 50% 45%, rgba(6,11,33,.25) 0%, rgba(6,11,33,.55) 60%, rgba(6,11,33,.9) 100%)}
+  .hero-stage{position:relative;z-index:2;width:min(560px,88vw);aspect-ratio:16/10;border-radius:8px;overflow:hidden;
+    box-shadow:0 0 90px -20px rgba(63,208,255,.4), 0 40px 90px -30px rgba(0,0,0,.85);
+    border:1px solid rgba(201,162,75,.3);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+  .hero-stage video{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-content{position:relative;z-index:2;max-width:600px;margin-top:34px}
+  .scroll-hint{position:relative;z-index:2}
+
+  .tag{font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:clamp(1.4rem,4vw,2rem);color:var(--cyan-soft);
+    letter-spacing:.02em;font-weight:500;
+    animation:rise 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
+  .lede{max-width:560px;color:#d3daf0;margin:18px auto 0;font-size:1.04rem;
+    animation:rise 1.4s .45s cubic-bezier(.2,.7,.2,1) both}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:20px;
+    animation:rise 1.4s .6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.hero-stage,.tag,.lede,.cta-row{animation:none}}
+
+  .btn{font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.13em;
+    text-transform:uppercase;font-size:.62rem;text-decoration:none;
+    padding:8px 16px;border-radius:2px;transition:.4s;display:inline-flex;align-items:center;gap:7px;position:relative;overflow:hidden}
+  /* mystical light sweep */
+  .btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:skewX(-20deg);transition:left .7s ease}
+  .btn:hover::after{left:140%}
+  .btn-gold{background:linear-gradient(180deg,#e6c874,#c9a24b);color:#1a1305;
+    box-shadow:0 0 0 1px rgba(230,200,116,.4),0 0 22px -6px rgba(201,162,75,.55);
+    animation:glowGold 3.4s ease-in-out infinite}
+  @keyframes glowGold{0%,100%{box-shadow:0 0 0 1px rgba(230,200,116,.4),0 0 18px -8px rgba(201,162,75,.5)}
+    50%{box-shadow:0 0 0 1px rgba(230,200,116,.7),0 0 30px -4px rgba(230,200,116,.85)}}
+  .btn-gold:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.02);
+    box-shadow:0 0 18px -10px rgba(63,208,255,.5)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan-soft);transform:translateY(-2px);
+    box-shadow:0 0 24px -6px rgba(63,208,255,.7)}
+  @media (prefers-reduced-motion:reduce){.btn-gold{animation:none}.btn::after{display:none}}
+
+  .scroll-hint{margin-top:56px;color:var(--muted);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;
+    animation:rise 1.4s .8s both, float 2.6s ease-in-out 1.4s infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* ---------- section frame ---------- */
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;
+    font-family:'Jost';font-weight:400;letter-spacing:.34em;text-transform:uppercase;
+    font-size:.72rem;color:var(--gold);margin-bottom:18px}
+  .eyebrow::before,.eyebrow::after{content:"";height:1px;width:44px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  h2{font-family:'Cinzel',serif;font-weight:500;text-align:center;
+    font-size:clamp(1.7rem,4.6vw,2.5rem);letter-spacing:.06em;color:var(--gold-bright);line-height:1.25}
+  .block{padding:96px 0}
+  .intro-copy{max-width:640px;margin:28px auto 0;text-align:center;color:#c3cbe6;font-size:1.08rem}
+  .intro-copy .name{color:var(--gold-bright)}
+
+  /* ---------- services ---------- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+  .card{border:1px solid var(--line);border-radius:4px;padding:38px 34px;
+    background:linear-gradient(180deg,rgba(17,28,68,.5),rgba(6,11,33,.3));
+    position:relative;overflow:hidden;transition:.4s}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.5}
+  .card:hover{border-color:rgba(63,208,255,.4);transform:translateY(-4px)}
+  .card .sigil{font-size:1.6rem;color:var(--cyan);margin-bottom:14px}
+  .card h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7rem;color:var(--gold-bright);margin-bottom:12px;letter-spacing:.01em}
+  .card p{color:var(--muted);font-size:.98rem}
+  .aside{text-align:center;color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-top:34px}
+
+  /* ---------- steps ---------- */
+  .steps{max-width:640px;margin:52px auto 0;display:flex;flex-direction:column;gap:2px}
+  .step{display:flex;gap:24px;align-items:flex-start;padding:22px 8px;border-bottom:1px solid rgba(201,162,75,.12)}
+  .step:last-child{border-bottom:none}
+  .step .n{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold);min-width:44px;line-height:1}
+  .step .t{color:#c3cbe6;padding-top:3px}
+
+  /* ---------- why ---------- */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;max-width:760px;margin:52px auto 0}
+  .why div{padding-left:22px;border-left:2px solid var(--cyan);}
+  .why h4{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;color:var(--gold-bright);margin-bottom:6px}
+  .why p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- tienda ---------- */
+  .shop-intro{max-width:600px;margin:26px auto 0;text-align:center;color:var(--muted);font-size:1.02rem}
+  .amulets{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+  .amulet{border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(17,28,68,.5),rgba(6,11,33,.3));
+    display:flex;flex-direction:column;transition:.4s;position:relative}
+  .amulet:hover{border-color:rgba(201,162,75,.55);transform:translateY(-4px);
+    box-shadow:0 20px 50px -24px rgba(201,162,75,.5)}
+  .amulet-img{aspect-ratio:4/3;background:
+    radial-gradient(circle at 50% 40%, rgba(63,208,255,.14), transparent 60%),
+    linear-gradient(150deg,#16224e,#0a1230);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    border-bottom:1px solid rgba(201,162,75,.18)}
+  .amulet-img .glyph{font-size:2.6rem;color:var(--gold);opacity:.55;filter:drop-shadow(0 0 14px rgba(63,208,255,.4))}
+  .amulet-img .ph{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#4d5680}
+  .amulet-body{padding:22px 22px 26px;display:flex;flex-direction:column;flex:1}
+  .amulet-body h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:var(--gold-bright);margin-bottom:8px;letter-spacing:.01em}
+  .amulet-body p{color:var(--muted);font-size:.92rem;flex:1}
+  .amulet-cta{margin-top:18px;font-family:'Jost';font-weight:400;letter-spacing:.11em;
+    text-transform:uppercase;font-size:.6rem;text-decoration:none;color:#1a1305;
+    background:linear-gradient(180deg,#e6c874,#c9a24b);padding:9px 14px;border-radius:2px;
+    text-align:center;transition:.35s;position:relative;overflow:hidden}
+  .amulet-cta::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:skewX(-20deg);transition:left .7s ease}
+  .amulet-cta:hover::after{left:140%}
+  .amulet-cta:hover{transform:translateY(-2px);box-shadow:0 0 22px -6px rgba(230,200,116,.8)}
+  .shop-note{text-align:center;color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-top:38px}
+  @media (prefers-reduced-motion:reduce){.amulet-cta::after{display:none}}
+  @media(max-width:820px){.amulets{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.amulets{grid-template-columns:1fr}}
+
+  /* ---------- final cta ---------- */
+  .final{text-align:center;padding:110px 28px;position:relative}
+  .final h2{margin-bottom:16px}
+  .final p{color:var(--muted);max-width:480px;margin:0 auto 36px;font-size:1.05rem}
+
+  /* ---------- footer ---------- */
+  footer{text-align:center;padding:48px 28px 60px;border-top:1px solid rgba(201,162,75,.14);color:var(--muted);font-size:.82rem;letter-spacing:.04em}
+  footer .fmark{font-family:'Cinzel',serif;letter-spacing:.28em;color:var(--gold);font-size:1rem;margin-bottom:10px}
+  footer a{color:var(--cyan-soft);text-decoration:none}
+  .note{max-width:680px;margin:24px auto 0;font-size:.72rem;color:#5b6488;font-style:italic;line-height:1.6}
+
+  @media(max-width:640px){
+    .cards,.why{grid-template-columns:1fr}
+    .block{padding:72px 0}
+    .btn{padding:14px 24px}
+  }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="stars"></div>
+<div class="stars2"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <video class="hero-bg" autoplay muted loop playsinline poster="assets/hero-bg-poster.jpg">
+    <source src="assets/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-veil"></div>
+  <div class="hero-stage">
+    <video autoplay muted loop playsinline poster="assets/hero-bg-poster.jpg">
+      <source src="assets/hero-bg.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-content">
+    <p class="tag">Lee tu momento con claridad</p>
+    <p class="lede">Tarot y numerología en una consulta cercana, humana y honesta. Sin respuestas de manual: una lectura pensada para ti, que te acompaña de una sesión a la otra.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://wa.me/[TU_NUMERO]" target="_blank" rel="noopener">✦ Consultar por WhatsApp</a>
+      <a class="btn btn-ghost" href="https://instagram.com/[TU_USUARIO]" target="_blank" rel="noopener">Ver en Instagram</a>
+    </div>
+  </div>
+  <p class="scroll-hint">desliza</p>
+</section>
+
+<!-- ===== QUÉ ES ===== -->
+<section class="block wrap">
+  <p class="eyebrow">El mago que te acompaña</p>
+  <h2>Una guía con nombre y con memoria</h2>
+  <p class="intro-copy">
+    <span class="name">Trysius</span> nace de una idea simple: una lectura no tiene por qué ser fría, genérica ni de una sola vez. Detrás de cada consulta hay una persona real que te escucha, interpreta tu momento y te da una guía clara para decidir mejor.
+  </p>
+  <p class="intro-copy" style="margin-top:18px;font-size:1rem;color:var(--muted)">
+    El nombre viene de <span class="name">Hermes Trismegisto</span>, el «tres veces grande» que reúne las tradiciones del saber antiguo. Esa es la esencia: distintas tradiciones, una sola voz que te habla claro.
+  </p>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section class="block wrap">
+  <p class="eyebrow">Consultas</p>
+  <h2>Dos formas de mirar tu momento</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="sigil">✦</div>
+      <h3>Lectura de Tarot</h3>
+      <p>Una lectura personalizada para tu pregunta o tu presente. Ideal cuando necesitas perspectiva sobre una decisión, una relación o un cambio. Una interpretación cuidada, nunca una respuesta automática.</p>
+    </div>
+    <div class="card">
+      <div class="sigil">✧</div>
+      <h3>Numerología</h3>
+      <p>Un análisis desde tus números personales —tu fecha y tu nombre— para comprender tus ciclos, tus fortalezas y los desafíos de tu etapa actual. Una mirada distinta y más estructurada sobre quién eres.</p>
+    </div>
+  </div>
+  <p class="aside">¿No sabes cuál elegir? Escríbeme y lo vemos juntos.</p>
+</section>
+
+<!-- ===== CÓMO FUNCIONA ===== -->
+<section class="block wrap">
+  <p class="eyebrow">Cómo funciona</p>
+  <h2>Así de simple</h2>
+  <div class="steps">
+    <div class="step"><span class="n">I</span><span class="t">Me escribes por WhatsApp o Instagram y me cuentas qué buscas.</span></div>
+    <div class="step"><span class="n">II</span><span class="t">Coordinamos la consulta y la forma de la lectura: texto, audio o videollamada.</span></div>
+    <div class="step"><span class="n">III</span><span class="t">Recibes tu lectura personalizada, con tiempo y dedicación.</span></div>
+    <div class="step"><span class="n">IV</span><span class="t">Quedo disponible para tus dudas y para acompañarte en las siguientes.</span></div>
+  </div>
+</section>
+
+<!-- ===== POR QUÉ ===== -->
+<section class="block wrap">
+  <p class="eyebrow">Por qué Trysius</p>
+  <h2>Lo que hace distinta una consulta conmigo</h2>
+  <div class="why">
+    <div><h4>Trato humano</h4><p>Hablas con una persona, no con una máquina ni un guion repetido.</p></div>
+    <div><h4>Te recuerdo</h4><p>Cada lectura se conecta con la anterior; no empezamos de cero cada vez.</p></div>
+    <div><h4>Honestidad</h4><p>Una lectura sincera y útil para decidir, no lo que quieres oír.</p></div>
+    <div><h4>En tu idioma</h4><p>Consultas pensadas para ti, con cercanía y sin tecnicismos.</p></div>
+  </div>
+</section>
+
+<!-- ===== TIENDA ===== -->
+<section class="block wrap">
+  <p class="eyebrow">Amuletos</p>
+  <h2>Talismanes según tu necesidad</h2>
+  <p class="shop-intro">Cada amuleto se prepara a mano y a pedido, pensado para lo que buscas atraer o proteger en tu vida. Elige por tu intención y escríbeme: coordinamos el tuyo por WhatsApp.</p>
+  <div class="amulets">
+
+    <div class="amulet">
+      <div class="amulet-img"><span class="glyph">🛡️</span><span class="ph">[ foto del amuleto ]</span></div>
+      <div class="amulet-body">
+        <h3>Protección</h3>
+        <p>Para resguardar tu energía, tu hogar y alejar lo que no te hace bien. Un escudo personal frente a las malas influencias.</p>
+        <a class="amulet-cta" href="https://wa.me/[TU_NUMERO]?text=Hola%2C%20quiero%20un%20amuleto%20de%20Protecci%C3%B3n" target="_blank" rel="noopener">Pídelo por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="amulet">
+      <div class="amulet-img"><span class="glyph">✦</span><span class="ph">[ foto del amuleto ]</span></div>
+      <div class="amulet-body">
+        <h3>Amor y vínculos</h3>
+        <p>Para abrir el corazón, fortalecer una relación o atraer un encuentro sincero. Pensado para el amor propio y el compartido.</p>
+        <a class="amulet-cta" href="https://wa.me/[TU_NUMERO]?text=Hola%2C%20quiero%20un%20amuleto%20de%20Amor%20y%20v%C3%ADnculos" target="_blank" rel="noopener">Pídelo por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="amulet">
+      <div class="amulet-img"><span class="glyph">✧</span><span class="ph">[ foto del amuleto ]</span></div>
+      <div class="amulet-body">
+        <h3>Abundancia</h3>
+        <p>Para atraer prosperidad, abrir caminos de trabajo y sostener la confianza en tus proyectos. La energía del crecimiento.</p>
+        <a class="amulet-cta" href="https://wa.me/[TU_NUMERO]?text=Hola%2C%20quiero%20un%20amuleto%20de%20Abundancia" target="_blank" rel="noopener">Pídelo por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="amulet">
+      <div class="amulet-img"><span class="glyph">☾</span><span class="ph">[ foto del amuleto ]</span></div>
+      <div class="amulet-body">
+        <h3>Salud y energía</h3>
+        <p>Para equilibrar, renovar tu vitalidad y acompañar procesos de sanación. Un apoyo para reconectar con tu bienestar.</p>
+        <a class="amulet-cta" href="https://wa.me/[TU_NUMERO]?text=Hola%2C%20quiero%20un%20amuleto%20de%20Salud%20y%20energ%C3%ADa" target="_blank" rel="noopener">Pídelo por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="amulet">
+      <div class="amulet-img"><span class="glyph">✶</span><span class="ph">[ foto del amuleto ]</span></div>
+      <div class="amulet-body">
+        <h3>Claridad y decisiones</h3>
+        <p>Para despejar la mente, encontrar rumbo y tomar decisiones con firmeza. Pensado para los momentos de encrucijada.</p>
+        <a class="amulet-cta" href="https://wa.me/[TU_NUMERO]?text=Hola%2C%20quiero%20un%20amuleto%20de%20Claridad%20y%20decisiones" target="_blank" rel="noopener">Pídelo por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="amulet">
+      <div class="amulet-img"><span class="glyph">◈</span><span class="ph">[ foto del amuleto ]</span></div>
+      <div class="amulet-body">
+        <h3>A tu medida</h3>
+        <p>¿Buscas algo específico? Preparo amuletos personalizados de madera, runas y cristales según tu intención. Cuéntame qué necesitas.</p>
+        <a class="amulet-cta" href="https://wa.me/[TU_NUMERO]?text=Hola%2C%20quiero%20un%20amuleto%20personalizado" target="_blank" rel="noopener">Pídelo por WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+  <p class="shop-note">Hechos a mano, a pedido. Escríbeme y preparamos el tuyo.</p>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="final wrap">
+  <p class="eyebrow">Tu lectura te espera</p>
+  <h2>¿Comenzamos?</h2>
+  <p>Escríbeme y empecemos. Sin compromiso: cuéntame qué buscas y te oriento.</p>
+  <div class="cta-row" style="justify-content:center">
+    <a class="btn btn-gold" href="https://wa.me/[TU_NUMERO]" target="_blank" rel="noopener">✦ Consultar por WhatsApp</a>
+    <a class="btn btn-ghost" href="https://instagram.com/[TU_USUARIO]" target="_blank" rel="noopener">Seguir en Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="fmark">TRYSIUS</div>
+  <div>Tarot · Numerología · Amuletos a pedido</div>
+  <div style="margin-top:10px">WhatsApp <a href="https://wa.me/[TU_NUMERO]">[TU NÚMERO]</a> &nbsp;·&nbsp; Instagram <a href="https://instagram.com/[TU_USUARIO]">@[TU_USUARIO]</a></div>
+  <p class="note">▸ Nota para ti (borrar antes de publicar): reemplaza [TU_NUMERO] por tu número en formato internacional sin + ni espacios (ej. 56912345678) y [TU_USUARIO] por tu usuario de Instagram. Los enlaces de WhatsApp e Instagram se actualizan solos al reemplazar esos textos.</p>
+</footer>
+</body>
+</html>
